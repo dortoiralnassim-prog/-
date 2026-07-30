@@ -35,6 +35,7 @@ interface ParliamentRoomsViewProps {
   role: 'receptionist' | 'police';
   hotelSettings: HotelSettings;
   onUpdateGuest?: (guestId: string, fieldsToUpdate: Partial<Guest>) => Promise<void>;
+  pageConfigs?: any;
 }
 
 interface ParliamentSeat {
@@ -66,7 +67,8 @@ export default function ParliamentRoomsView({
   onSelectRoomGlobal,
   role,
   hotelSettings,
-  onUpdateGuest
+  onUpdateGuest,
+  pageConfigs
 }: ParliamentRoomsViewProps) {
   const [selectedSeat, setSelectedSeat] = useState<ParliamentSeat | null>(null);
   const [customCheckoutDates, setCustomCheckoutDates] = useState<Record<string, string>>({});
@@ -710,33 +712,33 @@ export default function ParliamentRoomsView({
                     titleText: string;
                   }> = {
                     available: {
-                      cardClass: "bg-emerald-50 text-emerald-950 border-emerald-500 shadow-[0_2px_8px_rgba(16,185,129,0.15)] dark:bg-[#062416] dark:text-emerald-100 dark:border-emerald-500/80 dark:shadow-[0_4px_12px_rgba(16,185,129,0.25)]",
+                      cardClass: "bg-emerald-50 text-emerald-900 border-emerald-400 shadow-[0_2px_6px_rgba(16,185,129,0.08)] dark:bg-emerald-950/40 dark:text-emerald-100 dark:border-emerald-600/45 dark:shadow-[0_2px_6px_rgba(16,185,129,0.12)]",
                       ringColor: "ring-emerald-400",
-                      dotColor: "bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.5)]",
+                      dotColor: "bg-emerald-400 shadow-[0_0_4px_rgba(16,185,129,0.3)]",
                       titleText: "text-emerald-700 dark:text-emerald-300"
                     },
                     occupied: {
-                      cardClass: "bg-indigo-50 text-indigo-955 border-indigo-550 shadow-[0_2px_8px_rgba(99,102,241,0.15)] dark:bg-[#11132e] dark:text-indigo-100 dark:border-indigo-500/80 dark:shadow-[0_4px_12px_rgba(99,102,241,0.25)]",
+                      cardClass: "bg-indigo-50 text-indigo-900 border-indigo-400 shadow-[0_2px_6px_rgba(99,102,241,0.08)] dark:bg-indigo-950/40 dark:text-indigo-100 dark:border-indigo-600/45 dark:shadow-[0_2px_6px_rgba(99,102,241,0.12)]",
                       ringColor: "ring-indigo-400",
-                      dotColor: "bg-indigo-500 shadow-[0_0_6px_rgba(99,102,241,0.5)]",
-                      titleText: "text-indigo-705 dark:text-indigo-300"
+                      dotColor: "bg-indigo-400 shadow-[0_0_4px_rgba(99,102,241,0.3)]",
+                      titleText: "text-indigo-700 dark:text-indigo-300"
                     },
                     reserved: {
-                      cardClass: "bg-amber-50 text-amber-955 border-amber-550 shadow-[0_2px_8px_rgba(204,164,59,0.15)] dark:bg-[#201c10] dark:text-amber-100 dark:border-amber-500/80 dark:shadow-[0_4px_12px_rgba(204,164,59,0.25)]",
-                      ringColor: "ring-[#cca43b]",
-                      dotColor: "bg-amber-500 shadow-[0_0_6px_rgba(204,164,59,0.5)]",
+                      cardClass: "bg-amber-50 text-amber-900 border-amber-400 shadow-[0_2px_6px_rgba(204,164,59,0.08)] dark:bg-amber-950/40 dark:text-amber-100 dark:border-amber-600/45 dark:shadow-[0_2px_6px_rgba(204,164,59,0.12)]",
+                      ringColor: "ring-amber-400",
+                      dotColor: "bg-amber-400 shadow-[0_0_4px_rgba(204,164,59,0.3)]",
                       titleText: "text-amber-700 dark:text-amber-300"
                     },
                     dirty: {
-                      cardClass: "bg-orange-50 text-orange-955 border-orange-550 shadow-[0_2px_8px_rgba(249,115,22,0.15)] dark:bg-[#28170c] dark:text-orange-100 dark:border-orange-500/80 dark:shadow-[0_4px_12px_rgba(249,115,22,0.25)]",
+                      cardClass: "bg-orange-50 text-orange-900 border-orange-400 shadow-[0_2px_6px_rgba(249,115,22,0.08)] dark:bg-orange-950/40 dark:text-orange-100 dark:border-orange-600/45 dark:shadow-[0_2px_6px_rgba(249,115,22,0.12)]",
                       ringColor: "ring-orange-400",
-                      dotColor: "bg-orange-500 shadow-[0_0_6px_rgba(249,115,22,0.5)]",
+                      dotColor: "bg-orange-400 shadow-[0_0_4px_rgba(249,115,22,0.3)]",
                       titleText: "text-orange-700 dark:text-orange-300"
                     },
                     out_of_order: {
-                      cardClass: "bg-rose-50 text-rose-955 border-rose-550 shadow-[0_2px_8px_rgba(239,68,68,0.15)] dark:bg-[#2b1016] dark:text-rose-100 dark:border-rose-500/80 dark:shadow-[0_4px_12px_rgba(239,68,68,0.25)]",
+                      cardClass: "bg-rose-50 text-rose-900 border-rose-400 shadow-[0_2px_6px_rgba(239,68,68,0.08)] dark:bg-rose-950/40 dark:text-rose-100 dark:border-rose-600/45 dark:shadow-[0_2px_6px_rgba(239,68,68,0.12)]",
                       ringColor: "ring-rose-400",
-                      dotColor: "bg-rose-500 shadow-[0_0_6px_rgba(239,68,68,0.5)]",
+                      dotColor: "bg-rose-400 shadow-[0_0_4px_rgba(239,68,68,0.3)]",
                       titleText: "text-rose-700 dark:text-rose-300"
                     }
                   };
@@ -798,6 +800,16 @@ export default function ParliamentRoomsView({
                       }`}>
                         {seat.roomNumber}
                       </span>
+
+                      {/* Guest name directly under room number */}
+                      {pageConfigs?.rooms?.showOccupantNames !== false && count > 0 && (
+                        <span
+                          className={`font-bold leading-tight block truncate max-w-full px-0.5 ${isDesktop ? 'text-[7.5px]' : 'text-[6.5px]'} ${currentStyle.titleText}`}
+                          title={checkedInGuests.map(g => `${g.firstNameAr} ${g.lastNameAr}`).join(' • ')}
+                        >
+                          {checkedInGuests.map(g => `${g.firstNameAr} ${g.lastNameAr}`).join(' • ')}
+                        </span>
+                      )}
 
                       {/* Status indicator bottom row */}
                       <div className="flex items-center justify-between gap-0.5 w-full mt-auto pt-1 border-t border-slate-100 dark:border-slate-800/60">
@@ -961,25 +973,25 @@ export default function ParliamentRoomsView({
                             // High-contrast clear styles for status selector buttons matching each status
                             let btnStyle = '';
                             if (st === 'available') {
-                              btnStyle = isCurrent 
-                                ? 'bg-emerald-100 dark:bg-[#07301e] text-emerald-950 dark:text-emerald-50 border-2 border-emerald-600 dark:border-emerald-400 font-extrabold ring-2 ring-emerald-500/30' 
-                                : 'bg-emerald-50/95 hover:bg-emerald-100 dark:bg-[#042014]/65 dark:hover:bg-[#062c1c] text-emerald-900 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-600/40';
+                              btnStyle = isCurrent
+                                ? 'bg-emerald-100 dark:bg-emerald-900/45 text-emerald-950 dark:text-emerald-50 border-2 border-emerald-500 dark:border-emerald-500/70 font-extrabold ring-2 ring-emerald-500/20'
+                                : 'bg-emerald-50/95 hover:bg-emerald-100 dark:bg-emerald-950/35 dark:hover:bg-emerald-900/40 text-emerald-900 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-600/30';
                             } else if (st === 'occupied') {
-                              btnStyle = isCurrent 
-                                ? 'bg-indigo-100 dark:bg-[#151c4e] text-indigo-950 dark:text-indigo-50 border-2 border-indigo-600 dark:border-indigo-400 font-extrabold ring-2 ring-indigo-500/30' 
-                                : 'bg-indigo-50/95 hover:bg-indigo-100 dark:bg-[#101438]/65 dark:hover:bg-[#161c4c] text-indigo-900 dark:text-indigo-200 border border-indigo-300 dark:border-indigo-600/40';
+                              btnStyle = isCurrent
+                                ? 'bg-indigo-100 dark:bg-indigo-900/45 text-indigo-950 dark:text-indigo-50 border-2 border-indigo-500 dark:border-indigo-500/70 font-extrabold ring-2 ring-indigo-500/20'
+                                : 'bg-indigo-50/95 hover:bg-indigo-100 dark:bg-indigo-950/35 dark:hover:bg-indigo-900/40 text-indigo-900 dark:text-indigo-200 border border-indigo-300 dark:border-indigo-600/30';
                             } else if (st === 'reserved') {
-                              btnStyle = isCurrent 
-                                ? 'bg-amber-100 dark:bg-[#3d2e0b] text-amber-950 dark:text-amber-50 border-2 border-amber-600 dark:border-amber-400 font-extrabold ring-2 ring-amber-500/30' 
-                                : 'bg-amber-50/95 hover:bg-amber-100 dark:bg-[#201804]/65 dark:hover:bg-[#2f2307] text-amber-950 dark:text-amber-200 border border-amber-300 dark:border-amber-600/40';
+                              btnStyle = isCurrent
+                                ? 'bg-amber-100 dark:bg-amber-900/45 text-amber-950 dark:text-amber-50 border-2 border-amber-500 dark:border-amber-500/70 font-extrabold ring-2 ring-amber-500/20'
+                                : 'bg-amber-50/95 hover:bg-amber-100 dark:bg-amber-950/35 dark:hover:bg-amber-900/40 text-amber-950 dark:text-amber-200 border border-amber-300 dark:border-amber-600/30';
                             } else if (st === 'out_of_order') {
-                              btnStyle = isCurrent 
-                                ? 'bg-rose-100 dark:bg-[#47121b] text-rose-950 dark:text-rose-50 border-2 border-rose-600 dark:border-rose-450 font-extrabold ring-2 ring-rose-500/30' 
-                                : 'bg-rose-50/95 hover:bg-rose-100 dark:bg-[#280a0f]/65 dark:hover:bg-[#3b0f16] text-rose-900 dark:text-rose-200 border border-rose-300 dark:border-rose-600/40';
+                              btnStyle = isCurrent
+                                ? 'bg-rose-100 dark:bg-rose-900/45 text-rose-950 dark:text-rose-50 border-2 border-rose-500 dark:border-rose-500/70 font-extrabold ring-2 ring-rose-500/20'
+                                : 'bg-rose-50/95 hover:bg-rose-100 dark:bg-rose-950/35 dark:hover:bg-rose-900/40 text-rose-900 dark:text-rose-200 border border-rose-300 dark:border-rose-600/30';
                             } else if (st === 'dirty') {
-                              btnStyle = isCurrent 
-                                ? 'bg-orange-100 dark:bg-[#3d1a04] text-orange-950 dark:text-orange-50 border-2 border-orange-600 dark:border-orange-400 font-extrabold ring-2 ring-orange-500/30' 
-                                : 'bg-orange-50/95 hover:bg-orange-100 dark:bg-[#200d02]/65 dark:hover:bg-[#301403] text-orange-900 dark:text-orange-200 border border-orange-300 dark:border-orange-600/40';
+                              btnStyle = isCurrent
+                                ? 'bg-orange-100 dark:bg-orange-900/45 text-orange-950 dark:text-orange-50 border-2 border-orange-500 dark:border-orange-500/70 font-extrabold ring-2 ring-orange-500/20'
+                                : 'bg-orange-50/95 hover:bg-orange-100 dark:bg-orange-950/35 dark:hover:bg-orange-900/40 text-orange-900 dark:text-orange-200 border border-orange-300 dark:border-orange-600/30';
                             }
 
                             return (

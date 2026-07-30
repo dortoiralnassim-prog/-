@@ -83,7 +83,7 @@ export default function EconomicServicesView({
     cats.add('wifi');
     cats.add('other');
     serviceItems.forEach(item => {
-      if (item.category && item.category !== 'shower') {
+      if (item.category && item.category !== 'shower' && item.category !== 'fridge') {
         cats.add(item.category);
       }
     });
@@ -139,7 +139,7 @@ export default function EconomicServicesView({
   // Filtered Service Items (Excluding showers since showers are managed as hostel room facilities)
   const filteredItems = useMemo(() => {
     return serviceItems.filter(item => {
-      if (item.category === ('shower' as any)) return false;
+      if (item.category === ('shower' as any) || item.category === ('fridge' as any)) return false;
       const matchCat = selectedCategory === 'all' || item.category === selectedCategory;
       const matchSearch = !searchQuery || 
         item.nameAr.toLowerCase().includes(searchQuery.toLowerCase()) || 

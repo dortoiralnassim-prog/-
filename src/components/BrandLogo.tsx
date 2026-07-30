@@ -39,69 +39,33 @@ export function BrandLogo({ className = '', variant = 'full', hotelNameAr, hotel
             {/* Glowing arch backdrop in background */}
             <path d="M -28, -5 A 30,30 0 0,1 28,-5" fill="none" stroke="rgba(253, 224, 71, 0.2)" strokeWidth="3" strokeLinecap="round" />
 
-            {/* Building Ground Base */}
-            <rect x="-28" y="20" width="56" height="4" rx="1.5" fill="url(#govGold)" />
-            <rect x="-24" y="16" width="48" height="4" rx="1" fill="url(#govGold)" opacity="0.9" />
+            {/* Shrine Ground Platform */}
+            <rect x="-19" y="20" width="38" height="4" rx="1.5" fill="url(#govGold)" />
+            <rect x="-16" y="16" width="32" height="4" rx="1" fill="url(#govGold)" opacity="0.9" />
 
-            {/* Hotel Building Left Wing */}
-            <rect x="-23" y="-6" width="7" height="22" fill="url(#govDarkBlue)" stroke="url(#govGold)" strokeWidth="0.8" rx="1" />
-            {/* Left Wing Windows */}
-            <rect x="-21" y="-3" width="3" height="4" rx="0.5" fill="url(#govGold)" />
-            <rect x="-21" y="3" width="3" height="4" rx="0.5" fill="url(#govGold)" />
-            <rect x="-21" y="9" width="3" height="4" rx="0.5" fill="url(#govGold)" />
+            {/* Shrine Main Body */}
+            <rect x="-15" y="-10" width="30" height="28" rx="1.5" fill="url(#govDarkBlue)" stroke="url(#govGold)" strokeWidth="1" />
 
-            {/* Hotel Building Right Wing */}
-            <rect x="16" y="-6" width="7" height="22" fill="url(#govDarkBlue)" stroke="url(#govGold)" strokeWidth="0.8" rx="1" />
-            {/* Right Wing Windows */}
-            <rect x="18" y="-3" width="3" height="4" rx="0.5" fill="url(#govGold)" />
-            <rect x="18" y="3" width="3" height="4" rx="0.5" fill="url(#govGold)" />
-            <rect x="18" y="9" width="3" height="4" rx="0.5" fill="url(#govGold)" />
+            {/* Side Arched Niches */}
+            <path d="M -12,16 L -12,7 Q -12,3 -9,3 Q -6,3 -6,7 L -6,16 Z" fill="url(#govGold)" opacity="0.85" />
+            <path d="M 6,16 L 6,7 Q 6,3 9,3 Q 12,3 12,7 L 12,16 Z" fill="url(#govGold)" opacity="0.85" />
 
-            {/* Main Central Hotel Building (Multi-Story Tower) */}
-            <path d="M -13,16 L -13,-18 L 13,-18 L 13,16 Z" fill="url(#govDarkBlue)" stroke="url(#govGold)" strokeWidth="1" />
-            
-            {/* Elegant Islamic / Modern Architectural Roof Crown / Dome */}
-            <path d="M -9,-18 C -9,-25 9,-25 9,-18 Z" fill="url(#govGold)" stroke="url(#govGold)" strokeWidth="0.5" />
-            <circle cx="0" cy="-25" r="1.5" fill="url(#govGold)" />
+            {/* Central Pointed-Arch Entrance (Mihrab-style) */}
+            <path d="M -5,18 L -5,6 Q -5,-1 0,-1 Q 5,-1 5,6 L 5,18 Z" fill="url(#govGold)" />
+            <line x1="0" y1="6" x2="0" y2="18" stroke="url(#govDarkBlue)" strokeWidth="0.6" />
 
-            {/* Rows of Hotel Windows */}
-            {/* Row 4 (Top) */}
-            <rect x="-9" y="-14" width="4" height="4" rx="0.5" fill="url(#govGold)" />
-            <rect x="-3" y="-14" width="2" height="4" rx="0.5" fill="url(#govGold)" />
-            <rect x="1" y="-14" width="2" height="4" rx="0.5" fill="url(#govGold)" />
-            <rect x="5" y="-14" width="4" height="4" rx="0.5" fill="url(#govGold)" />
+            {/* Roofline transition band */}
+            <rect x="-13" y="-12" width="26" height="2.5" rx="1" fill="url(#govGold)" />
 
-            {/* Row 3 */}
-            <rect x="-9" y="-8" width="4" height="4" rx="0.5" fill="url(#govGold)" />
-            <rect x="-3" y="-8" width="2" height="4" rx="0.5" fill="url(#govGold)" />
-            <rect x="1" y="-8" width="2" height="4" rx="0.5" fill="url(#govGold)" />
-            <rect x="5" y="-8" width="4" height="4" rx="0.5" fill="url(#govGold)" />
+            {/* Bulbous Shrine Dome */}
+            <path d="M -9,-12 C -15,-16 -14,-24 -6,-27 C -3,-30 3,-30 6,-27 C 14,-24 15,-16 9,-12 Z" fill="url(#govGold)" stroke="url(#govGold)" strokeWidth="0.5" />
 
-            {/* Row 2 */}
-            <rect x="-9" y="-2" width="4" height="4" rx="0.5" fill="url(#govGold)" />
-            <rect x="-3" y="-2" width="2" height="4" rx="0.5" fill="url(#govGold)" />
-            <rect x="1" y="-2" width="2" height="4" rx="0.5" fill="url(#govGold)" />
-            <rect x="5" y="-2" width="4" height="4" rx="0.5" fill="url(#govGold)" />
+            {/* Dome Spire */}
+            <line x1="0" y1="-27" x2="0" y2="-33" stroke="url(#govGold)" strokeWidth="1.4" strokeLinecap="round" />
 
-            {/* Row 1 */}
-            <rect x="-9" y="4" width="4" height="4" rx="0.5" fill="url(#govGold)" />
-            <rect x="5" y="4" width="4" height="4" rx="0.5" fill="url(#govGold)" />
-
-            {/* Grand Entrance Canopy (Hotel Awning) */}
-            <path d="M -6,16 L -6,10 L 6,10 L 6,16 Z" fill="url(#govDarkBlue)" stroke="url(#govGold)" strokeWidth="1" />
-            <rect x="-8" y="8" width="16" height="3" rx="0.5" fill="url(#govGold)" />
-            {/* Warmly Lit Entrance Doorway */}
-            <path d="M -3.5,16 L -3.5,11 L 3.5,11 L 3.5,16 Z" fill="url(#govGold)" />
-            <line x1="0" y1="11" x2="0" y2="16" stroke="url(#govDarkBlue)" strokeWidth="0.6" />
-
-            {/* Five Stars Rating on top of the hotel */}
-            <g fill="url(#govGold)" transform="translate(0, -29)">
-              <polygon points="0,-2 0.6,-0.4 2.2,-0.4 1,-0.1 1.4,1.5 0,0.5 -1.4,1.5 -1,-0.1 -2.2,-0.4 -0.6,-0.4" transform="translate(-14, 0) scale(0.9)" />
-              <polygon points="0,-2 0.6,-0.4 2.2,-0.4 1,-0.1 1.4,1.5 0,0.5 -1.4,1.5 -1,-0.1 -2.2,-0.4 -0.6,-0.4" transform="translate(-7, -2) scale(0.9)" />
-              <polygon points="0,-2 0.6,-0.4 2.2,-0.4 1,-0.1 1.4,1.5 0,0.5 -1.4,1.5 -1,-0.1 -2.2,-0.4 -0.6,-0.4" transform="translate(0, -3) scale(1.1)" />
-              <polygon points="0,-2 0.6,-0.4 2.2,-0.4 1,-0.1 1.4,1.5 0,0.5 -1.4,1.5 -1,-0.1 -2.2,-0.4 -0.6,-0.4" transform="translate(7, -2) scale(0.9)" />
-              <polygon points="0,-2 0.6,-0.4 2.2,-0.4 1,-0.1 1.4,1.5 0,0.5 -1.4,1.5 -1,-0.1 -2.2,-0.4 -0.6,-0.4" transform="translate(14, 0) scale(0.9)" />
-            </g>
+            {/* Crescent Finial */}
+            <circle cx="0" cy="-34.5" r="2.6" fill="url(#govGold)" />
+            <circle cx="1.3" cy="-35.2" r="2.2" fill="url(#govGreen)" />
           </g>
         </svg>
       </div>

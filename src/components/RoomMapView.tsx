@@ -93,7 +93,6 @@ export default function RoomMapView({
   let xlRoomTypeText = "xl:text-[9.5px]";
   let xlBedIconSize = "xl:w-[13px] xl:h-[13px]";
   let xlBedSvgSize = "xl:w-2.5 xl:h-2.5";
-  let xlGroupTextSize = "xl:text-[8px]";
 
   if (roomsPerRow >= 6) {
     xlCardPadding = "xl:p-2.5";
@@ -101,7 +100,6 @@ export default function RoomMapView({
     xlRoomTypeText = "xl:text-[8.5px]";
     xlBedIconSize = "xl:w-[11px] xl:h-[11px]";
     xlBedSvgSize = "xl:w-2 xl:h-2";
-    xlGroupTextSize = "xl:text-[7.5px]";
   }
   if (roomsPerRow >= 7) {
     xlCardPadding = "xl:p-2";
@@ -110,7 +108,6 @@ export default function RoomMapView({
     xlRoomTypeText = "xl:text-[8px]";
     xlBedIconSize = "xl:w-[10px] xl:h-[10px]";
     xlBedSvgSize = "xl:w-1.5 xl:h-1.5";
-    xlGroupTextSize = "xl:text-[7px]";
   }
 
   const getGridColsClass = (count: number) => {
@@ -725,31 +722,31 @@ export default function RoomMapView({
     switch (currentStatus) {
       case 'available':
         border3DClass = enable3D
-          ? "border-b-[6px] border-b-emerald-600 dark:border-b-emerald-500 shadow-[0_12px_24px_rgba(16,185,129,0.08)] hover:shadow-[0_18px_32px_rgba(16,185,129,0.18)]"
+          ? "border-b-[3px] border-b-emerald-500/70 dark:border-b-emerald-600/60 shadow-[0_8px_16px_rgba(16,185,129,0.05)] hover:shadow-[0_12px_20px_rgba(16,185,129,0.10)]"
           : "border border-slate-200 dark:border-slate-800 shadow-sm";
         accentColorClass = "group-hover:text-emerald-500 text-emerald-600 dark:text-emerald-400";
         break;
       case 'occupied':
         border3DClass = enable3D
-          ? "border-b-[6px] border-b-indigo-700 dark:border-b-indigo-500 shadow-[0_12px_24px_rgba(99,102,241,0.08)] hover:shadow-[0_18px_32px_rgba(99,102,241,0.18)]"
+          ? "border-b-[3px] border-b-indigo-500/70 dark:border-b-indigo-600/60 shadow-[0_8px_16px_rgba(99,102,241,0.05)] hover:shadow-[0_12px_20px_rgba(99,102,241,0.10)]"
           : "border border-slate-200 dark:border-slate-800 shadow-sm";
         accentColorClass = "group-hover:text-indigo-500 text-indigo-600 dark:text-indigo-400";
         break;
       case 'reserved':
         border3DClass = enable3D
-          ? "border-b-[6px] border-b-[#cca43b] shadow-[0_12px_24px_rgba(204,164,59,0.08)] hover:shadow-[0_18px_32px_rgba(204,164,59,0.18)]"
+          ? "border-b-[3px] border-b-amber-500/70 dark:border-b-amber-600/60 shadow-[0_8px_16px_rgba(204,164,59,0.05)] hover:shadow-[0_12px_20px_rgba(204,164,59,0.10)]"
           : "border border-slate-200 dark:border-slate-800 shadow-sm";
         accentColorClass = "group-hover:text-amber-500 text-amber-600 dark:text-amber-400";
         break;
       case 'out_of_order':
         border3DClass = enable3D
-          ? "border-b-[6px] border-b-rose-700 dark:border-b-rose-500 shadow-[0_12px_24px_rgba(239,68,68,0.05)] hover:shadow-[0_18px_32px_rgba(239,68,68,0.12)]"
+          ? "border-b-[3px] border-b-rose-500/70 dark:border-b-rose-600/60 shadow-[0_8px_16px_rgba(239,68,68,0.03)] hover:shadow-[0_12px_20px_rgba(239,68,68,0.07)]"
           : "border border-slate-200 dark:border-slate-800 shadow-sm";
         accentColorClass = "group-hover:text-rose-500 text-rose-600 dark:text-rose-400";
         break;
       case 'dirty':
         border3DClass = enable3D
-          ? "border-b-[6px] border-b-orange-600 dark:border-b-orange-500 shadow-[0_12px_24px_rgba(249,115,22,0.08)] hover:shadow-[0_18px_32px_rgba(249,115,22,0.18)]"
+          ? "border-b-[3px] border-b-orange-500/70 dark:border-b-orange-600/60 shadow-[0_8px_16px_rgba(249,115,22,0.05)] hover:shadow-[0_12px_20px_rgba(249,115,22,0.10)]"
           : "border border-slate-200 dark:border-slate-800 shadow-sm";
         accentColorClass = "group-hover:text-orange-500 text-orange-600 dark:text-orange-400";
         break;
@@ -854,29 +851,29 @@ export default function RoomMapView({
                 let iconColor = '';
                 
                 if (st === 'available') {
-                  btnStyle = isCurrent 
-                    ? 'bg-emerald-100 dark:bg-[#07301e] text-emerald-950 dark:text-emerald-50 border-2 border-emerald-600 dark:border-emerald-400 font-extrabold ring-2 ring-emerald-500/30' 
-                    : 'bg-emerald-50/95 hover:bg-emerald-100 dark:bg-[#042014]/65 dark:hover:bg-[#062c1c] text-emerald-900 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-600/40';
+                  btnStyle = isCurrent
+                    ? 'bg-emerald-100 dark:bg-emerald-900/45 text-emerald-950 dark:text-emerald-50 border-2 border-emerald-500 dark:border-emerald-500/70 font-extrabold ring-2 ring-emerald-500/20'
+                    : 'bg-emerald-50/95 hover:bg-emerald-100 dark:bg-emerald-950/35 dark:hover:bg-emerald-900/40 text-emerald-900 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-600/30';
                   iconColor = 'text-emerald-600 dark:text-emerald-400';
                 } else if (st === 'occupied') {
-                  btnStyle = isCurrent 
-                    ? 'bg-indigo-100 dark:bg-[#151c4e] text-indigo-950 dark:text-indigo-50 border-2 border-indigo-600 dark:border-indigo-400 font-extrabold ring-2 ring-indigo-500/30' 
-                    : 'bg-indigo-50/95 hover:bg-indigo-100 dark:bg-[#101438]/65 dark:hover:bg-[#161c4c] text-indigo-900 dark:text-indigo-200 border border-indigo-300 dark:border-indigo-600/40';
+                  btnStyle = isCurrent
+                    ? 'bg-indigo-100 dark:bg-indigo-900/45 text-indigo-950 dark:text-indigo-50 border-2 border-indigo-500 dark:border-indigo-500/70 font-extrabold ring-2 ring-indigo-500/20'
+                    : 'bg-indigo-50/95 hover:bg-indigo-100 dark:bg-indigo-950/35 dark:hover:bg-indigo-900/40 text-indigo-900 dark:text-indigo-200 border border-indigo-300 dark:border-indigo-600/30';
                   iconColor = 'text-indigo-600 dark:text-indigo-400';
                 } else if (st === 'reserved') {
-                  btnStyle = isCurrent 
-                    ? 'bg-amber-100 dark:bg-[#3d2e0b] text-amber-950 dark:text-amber-50 border-2 border-amber-600 dark:border-amber-400 font-extrabold ring-2 ring-amber-500/30' 
-                    : 'bg-amber-50/95 hover:bg-amber-100 dark:bg-[#201804]/65 dark:hover:bg-[#2f2307] text-[#cca43b] text-amber-950 dark:text-amber-200 border border-amber-300 dark:border-amber-600/40';
-                  iconColor = 'text-amber-600 dark:text-amber-450';
+                  btnStyle = isCurrent
+                    ? 'bg-amber-100 dark:bg-amber-900/45 text-amber-950 dark:text-amber-50 border-2 border-amber-500 dark:border-amber-500/70 font-extrabold ring-2 ring-amber-500/20'
+                    : 'bg-amber-50/95 hover:bg-amber-100 dark:bg-amber-950/35 dark:hover:bg-amber-900/40 text-amber-950 dark:text-amber-200 border border-amber-300 dark:border-amber-600/30';
+                  iconColor = 'text-amber-600 dark:text-amber-400';
                 } else if (st === 'out_of_order') {
-                  btnStyle = isCurrent 
-                    ? 'bg-rose-100 dark:bg-[#47121b] text-rose-950 dark:text-rose-50 border-2 border-rose-600 dark:border-rose-450 font-extrabold ring-2 ring-rose-500/30' 
-                    : 'bg-rose-50/95 hover:bg-rose-100 dark:bg-[#280a0f]/65 dark:hover:bg-[#3b0f16] text-rose-900 dark:text-rose-200 border border-rose-300 dark:border-rose-600/40';
+                  btnStyle = isCurrent
+                    ? 'bg-rose-100 dark:bg-rose-900/45 text-rose-950 dark:text-rose-50 border-2 border-rose-500 dark:border-rose-500/70 font-extrabold ring-2 ring-rose-500/20'
+                    : 'bg-rose-50/95 hover:bg-rose-100 dark:bg-rose-950/35 dark:hover:bg-rose-900/40 text-rose-900 dark:text-rose-200 border border-rose-300 dark:border-rose-600/30';
                   iconColor = 'text-rose-600 dark:text-rose-400';
                 } else if (st === 'dirty') {
-                  btnStyle = isCurrent 
-                    ? 'bg-orange-100 dark:bg-[#3d1a04] text-orange-950 dark:text-orange-50 border-2 border-orange-600 dark:border-orange-400 font-extrabold ring-2 ring-orange-500/30' 
-                    : 'bg-orange-50/95 hover:bg-orange-100 dark:bg-[#200d02]/65 dark:hover:bg-[#301403] text-orange-900 dark:text-orange-200 border border-orange-300 dark:border-orange-600/40';
+                  btnStyle = isCurrent
+                    ? 'bg-orange-100 dark:bg-orange-900/45 text-orange-950 dark:text-orange-50 border-2 border-orange-500 dark:border-orange-500/70 font-extrabold ring-2 ring-orange-500/20'
+                    : 'bg-orange-50/95 hover:bg-orange-100 dark:bg-orange-950/35 dark:hover:bg-orange-900/40 text-orange-900 dark:text-orange-200 border border-orange-300 dark:border-orange-600/30';
                   iconColor = 'text-orange-600 dark:text-orange-400';
                 }
 
@@ -937,6 +934,11 @@ export default function RoomMapView({
             <div className={`text-xl sm:text-2xl ${xlRoomNumberText} font-black font-sans leading-none mt-1 drop-shadow-[0_2px_4px_rgba(0,0,0,0.22)] ${accentColorClass}`}>
               {room.id}
             </div>
+            {pageConfigs?.rooms?.showOccupantNames && count > 0 && (
+              <div className="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 leading-tight mt-0.5 max-w-[120px] sm:max-w-[150px] truncate" title={checkedInGuests.map(g => `${g.firstNameAr} ${g.lastNameAr}`).join(' • ')}>
+                {checkedInGuests.map(g => `${g.firstNameAr} ${g.lastNameAr}`).join(' • ')}
+              </div>
+            )}
           </div>
 
           <div className="flex flex-col items-end gap-1.5 [transform:translateZ(15px)] text-right">
@@ -982,13 +984,6 @@ export default function RoomMapView({
           <div className="absolute w-1.5 h-1.5 bg-[#cca43b] rotate-45 opacity-75 group-hover:rotate-180 group-hover:scale-125 transition-all duration-700 pointer-events-none"></div>
           <div className="w-10 sm:w-16 h-[1.5px] bg-gradient-to-r from-transparent via-[#cca43b]/35 to-transparent"></div>
         </div>
-
-        {pageConfigs?.rooms?.showOccupantNames && count > 0 && (
-          <div className={`text-[7px] sm:text-[7.5px] ${xlGroupTextSize} text-slate-800 dark:text-neutral-200 font-bold tracking-tight text-right w-full mb-1 border-t border-slate-350 dark:border-slate-850 pt-1 border-dashed break-words whitespace-normal leading-tight [transform:translateZ(15px)] bg-black/5 dark:bg-black/30 px-1 py-0.5 rounded`}>
-            {checkedInGuests.map(g => `${g.firstNameAr}`).join(' • ')}
-          </div>
-        )}
-
 
 
         {(!pageConfigs?.rooms?.hideEmptyBeds || count > 0) && (
@@ -1481,6 +1476,7 @@ export default function RoomMapView({
           role={role}
           hotelSettings={hotelSettings}
           onUpdateGuest={onUpdateGuest}
+          pageConfigs={pageConfigs}
         />
       ) : (
         /* SECTION 2: INTERACTIVE FILTERS & ROOM CARDS GRID */

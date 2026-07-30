@@ -1,4 +1,4 @@
-import { Guest, AppNote, RoomStatusValue, StaffReminder, RentalPeriod, ServiceItem, ServiceFacilityUnit, ServiceOrder, ShowerUnit, ShowerStatusValue, RoomBooking } from "./types";
+import { Guest, AppNote, RoomStatusValue, StaffReminder, RentalPeriod, ServiceItem, ServiceFacilityUnit, ServiceOrder, ShowerUnit, ShowerStatusValue, RoomBooking, FinanceTransaction } from "./types";
 import { persistLocalDatabase, getLocalStorageItem } from "./localDb";
 
 export const generateId = () => {
@@ -194,8 +194,8 @@ export const loadStaffReminders = (): StaffReminder[] => {
 import { HotelSettings } from "./types";
 
 export const defaultHotelSettings: HotelSettings = {
-  hotelNameAr: "مرقد",
-  hotelNameEn: "Marqad",
+  hotelNameAr: "مرقد النسيم",
+  hotelNameEn: "MARQAD AL NASSIM",
   hotelSubtitle: "لوحة الاستقبال والتحكم الذكي",
   hotelPhone: "0555000000",
   hotelEmail: "info@marqad.com",
@@ -228,7 +228,7 @@ export const defaultHotelSettings: HotelSettings = {
     { floorId: '3', floorName: 'الطابق الثالث', roomsCount: 2, roomType: 'غرفة ممتازة', startRoomNumber: 301, roomTypes: [{ type: 'غرفة ممتازة', count: 2 }] }
   ],
   globalPricingMode: 'daily',
-  enabledPages: ['rooms', 'registry', 'form', 'notes', 'accounting', 'profiles', 'settings', 'bookings'],
+  enabledPages: ['rooms', 'registry', 'form', 'notes', 'accounting', 'profiles', 'settings', 'bookings', 'fridge'],
   hideCheckoutBtn: false,
   hideTransferBtn: false,
   hideEditGuestBtn: false,
@@ -1323,6 +1323,77 @@ export const defaultServiceItems: ServiceItem[] = [
   },
 
   {
+    id: "fridge-1",
+    nameAr: "قارورة ماء معدني كبيرة (1.5 لتر)",
+    nameEn: "Large Mineral Water Bottle (1.5L)",
+    category: "fridge",
+    price: 90,
+    costPrice: 45,
+    stockQuantity: 60,
+    minStockAlert: 15,
+    trackInventory: true,
+    unit: "قارورة",
+    description: "قارورة ماء معدني مبردة من الثلاجة، حجم كبير 1.5 لتر",
+    isAvailable: true
+  },
+  {
+    id: "fridge-2",
+    nameAr: "قارورة ماء معدني صغيرة (0.5 لتر)",
+    nameEn: "Small Mineral Water Bottle (0.5L)",
+    category: "fridge",
+    price: 50,
+    costPrice: 25,
+    stockQuantity: 80,
+    minStockAlert: 20,
+    trackInventory: true,
+    unit: "قارورة",
+    description: "قارورة ماء معدني مبردة من الثلاجة، حجم صغير 0.5 لتر",
+    isAvailable: true
+  },
+  {
+    id: "fridge-3",
+    nameAr: "مشروب غازي بارد",
+    nameEn: "Cold Soft Drink",
+    category: "fridge",
+    price: 120,
+    costPrice: 60,
+    stockQuantity: 40,
+    minStockAlert: 10,
+    trackInventory: true,
+    unit: "علبة",
+    description: "مشروب غازي بارد من الثلاجة (33cl)",
+    isAvailable: true
+  },
+  {
+    id: "fridge-4",
+    nameAr: "قهوة باردة معلبة",
+    nameEn: "Cold Canned Coffee",
+    category: "fridge",
+    price: 100,
+    costPrice: 50,
+    stockQuantity: 30,
+    minStockAlert: 8,
+    trackInventory: true,
+    unit: "علبة",
+    description: "قهوة باردة جاهزة محفوظة في الثلاجة",
+    isAvailable: true
+  },
+  {
+    id: "fridge-5",
+    nameAr: "علبة شوكولاطة",
+    nameEn: "Chocolate Box",
+    category: "fridge",
+    price: 250,
+    costPrice: 130,
+    stockQuantity: 20,
+    minStockAlert: 5,
+    trackInventory: true,
+    unit: "علبة",
+    description: "علبة شوكولاطة فاخرة محفوظة في الثلاجة",
+    isAvailable: true
+  },
+
+  {
     id: "shower-1",
     nameAr: "جلسة دوش ماء ساخن + منشفة معقمة",
     nameEn: "Hot Shower + Sterilized Towel",
@@ -1435,6 +1506,23 @@ export const loadServiceOrders = (): ServiceOrder[] => {
   if (data) {
     try {
       const parsed = JSON.parse(data) as ServiceOrder[];
+      if (Array.isArray(parsed)) return parsed;
+    } catch (e) {
+      // fallback
+    }
+  }
+  return [];
+};
+
+export const saveFinanceTransactions = (transactions: FinanceTransaction[]) => {
+  persistLocalDatabase("hotel_palms_finance_transactions", "finance_transactions", transactions);
+};
+
+export const loadFinanceTransactions = (): FinanceTransaction[] => {
+  const data = getLocalStorageItem("hotel_palms_finance_transactions");
+  if (data) {
+    try {
+      const parsed = JSON.parse(data) as FinanceTransaction[];
       if (Array.isArray(parsed)) return parsed;
     } catch (e) {
       // fallback

@@ -184,52 +184,52 @@ export const STATUS_CONFIGS: Record<RoomStatusValue, { label: string; icon: any;
   available: {
     label: 'متاحة',
     icon: CheckCircle2,
-    bg: 'bg-emerald-500/15 dark:bg-emerald-950/35',
-    text: 'text-emerald-800 dark:text-emerald-300 font-extrabold',
-    border: 'border-emerald-300 dark:border-emerald-500/40',
-    cardColor: 'border-emerald-400 dark:border-emerald-500/50 bg-emerald-50/95 dark:bg-[#062016] hover:border-emerald-500 dark:hover:border-emerald-400 hover:bg-emerald-100/95 dark:hover:bg-[#093021] text-slate-950 dark:text-emerald-100 shadow-[0_4px_12px_rgba(16,185,129,0.08)] backdrop-blur-[12px]',
-    badgeStyle: 'border border-emerald-450 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-500/50 font-black px-2 py-0.5 rounded-lg shadow-sm',
-    indicatorColor: 'bg-emerald-500'
+    bg: 'bg-emerald-500/10 dark:bg-emerald-950/25',
+    text: 'text-emerald-700 dark:text-emerald-300 font-extrabold',
+    border: 'border-emerald-300 dark:border-emerald-600/30',
+    cardColor: 'border-emerald-300 dark:border-emerald-700/40 bg-emerald-50/90 dark:bg-emerald-950/40 hover:border-emerald-400 dark:hover:border-emerald-600/60 hover:bg-emerald-100/90 dark:hover:bg-emerald-900/45 text-slate-900 dark:text-emerald-100 shadow-[0_2px_8px_rgba(16,185,129,0.05)] backdrop-blur-[12px]',
+    badgeStyle: 'border border-emerald-300 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-600/40 font-black px-2 py-0.5 rounded-lg shadow-sm',
+    indicatorColor: 'bg-emerald-400'
   },
   occupied: {
     label: 'مشغولة',
     icon: Bed,
-    bg: 'bg-indigo-500/15 dark:bg-indigo-950/35',
-    text: 'text-indigo-800 dark:text-indigo-305 font-extrabold',
-    border: 'border-indigo-300 dark:border-indigo-500/40',
-    cardColor: 'border-indigo-400 dark:border-indigo-500/50 bg-indigo-50/95 dark:bg-[#0f112e] hover:border-indigo-500 dark:hover:border-indigo-400 hover:bg-indigo-100/95 dark:hover:bg-[#151942] text-slate-950 dark:text-indigo-100 shadow-[0_4px_12px_rgba(99,102,241,0.08)] backdrop-blur-[12px]',
-    badgeStyle: 'border border-indigo-450 bg-indigo-50 text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-305 dark:border-indigo-500/50 font-black px-2 py-0.5 rounded-lg shadow-sm',
-    indicatorColor: 'bg-indigo-500'
+    bg: 'bg-indigo-500/10 dark:bg-indigo-950/25',
+    text: 'text-indigo-700 dark:text-indigo-300 font-extrabold',
+    border: 'border-indigo-300 dark:border-indigo-600/30',
+    cardColor: 'border-indigo-300 dark:border-indigo-700/40 bg-indigo-50/90 dark:bg-indigo-950/40 hover:border-indigo-400 dark:hover:border-indigo-600/60 hover:bg-indigo-100/90 dark:hover:bg-indigo-900/45 text-slate-900 dark:text-indigo-100 shadow-[0_2px_8px_rgba(99,102,241,0.05)] backdrop-blur-[12px]',
+    badgeStyle: 'border border-indigo-300 bg-indigo-50 text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-600/40 font-black px-2 py-0.5 rounded-lg shadow-sm',
+    indicatorColor: 'bg-indigo-400'
   },
   reserved: {
     label: 'محجوزة',
     icon: Sparkles,
-    bg: 'bg-amber-500/15 dark:bg-amber-950/35',
-    text: 'text-amber-800 dark:text-amber-400 font-extrabold',
-    border: 'border-amber-300 dark:border-amber-500/40',
-    cardColor: 'border-amber-400 dark:border-[#cca43b]/60 bg-amber-50/95 dark:bg-[#2e2307] hover:border-[#cca43b] hover:bg-amber-100/95 dark:hover:bg-[#3f300a] text-slate-950 dark:text-amber-100 shadow-[0_4px_12px_rgba(204,164,59,0.08)] backdrop-blur-[12px]',
-    badgeStyle: 'border border-amber-450 bg-amber-50 text-amber-800 dark:bg-[#cca43b]/30 dark:text-amber-300 dark:border-[#cca43b]/60 font-black px-2 py-0.5 rounded-lg shadow-sm',
-    indicatorColor: 'bg-amber-500'
+    bg: 'bg-amber-500/10 dark:bg-amber-950/25',
+    text: 'text-amber-700 dark:text-amber-400 font-extrabold',
+    border: 'border-amber-300 dark:border-amber-600/30',
+    cardColor: 'border-amber-300 dark:border-amber-700/40 bg-amber-50/90 dark:bg-amber-950/40 hover:border-amber-400 dark:hover:border-amber-600/60 hover:bg-amber-100/90 dark:hover:bg-amber-900/45 text-slate-900 dark:text-amber-100 shadow-[0_2px_8px_rgba(204,164,59,0.05)] backdrop-blur-[12px]',
+    badgeStyle: 'border border-amber-300 bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-600/40 font-black px-2 py-0.5 rounded-lg shadow-sm',
+    indicatorColor: 'bg-amber-400'
   },
   out_of_order: {
     label: 'معطلة',
     icon: ShieldAlert,
-    bg: 'bg-rose-500/15 dark:bg-rose-950/35',
-    text: 'text-rose-800 dark:text-rose-300 font-extrabold',
-    border: 'border-rose-300 dark:border-rose-500/40',
-    cardColor: 'border-rose-400 dark:border-rose-500/50 bg-rose-50/95 dark:bg-[#330c12] hover:border-rose-500 dark:hover:border-rose-400 hover:bg-rose-100/95 dark:hover:bg-[#4a121b] text-slate-950 dark:text-rose-100 shadow-[0_4px_12px_rgba(239,68,68,0.08)] backdrop-blur-[12px] opacity-95',
-    badgeStyle: 'border border-rose-450 bg-rose-50 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-500/50 font-black px-2 py-0.5 rounded-lg shadow-sm',
-    indicatorColor: 'bg-rose-500'
+    bg: 'bg-rose-500/10 dark:bg-rose-950/25',
+    text: 'text-rose-700 dark:text-rose-300 font-extrabold',
+    border: 'border-rose-300 dark:border-rose-600/30',
+    cardColor: 'border-rose-300 dark:border-rose-700/40 bg-rose-50/90 dark:bg-rose-950/40 hover:border-rose-400 dark:hover:border-rose-600/60 hover:bg-rose-100/90 dark:hover:bg-rose-900/45 text-slate-900 dark:text-rose-100 shadow-[0_2px_8px_rgba(239,68,68,0.05)] backdrop-blur-[12px] opacity-95',
+    badgeStyle: 'border border-rose-300 bg-rose-50 text-rose-700 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-600/40 font-black px-2 py-0.5 rounded-lg shadow-sm',
+    indicatorColor: 'bg-rose-400'
   },
   dirty: {
     label: 'غير نظيفة',
     icon: BadgeInfo,
-    bg: 'bg-orange-500/15 dark:bg-orange-950/35',
-    text: 'text-orange-800 dark:text-orange-300 font-extrabold',
-    border: 'border-orange-300 dark:border-orange-500/40',
-    cardColor: 'border-orange-400 dark:border-orange-500/50 bg-orange-50/95 dark:bg-[#2e1707] hover:border-orange-500 dark:hover:border-orange-400 hover:bg-orange-100/95 dark:hover:bg-[#3f200a] text-slate-950 dark:text-orange-100 shadow-[0_4px_12px_rgba(249,115,22,0.08)] backdrop-blur-[12px]',
-    badgeStyle: 'border border-orange-450 bg-orange-50 text-orange-800 dark:bg-orange-950/60 dark:text-orange-300 dark:border-orange-500/50 font-black px-2 py-0.5 rounded-lg shadow-sm',
-    indicatorColor: 'bg-orange-500'
+    bg: 'bg-orange-500/10 dark:bg-orange-950/25',
+    text: 'text-orange-700 dark:text-orange-300 font-extrabold',
+    border: 'border-orange-300 dark:border-orange-600/30',
+    cardColor: 'border-orange-300 dark:border-orange-700/40 bg-orange-50/90 dark:bg-orange-950/40 hover:border-orange-400 dark:hover:border-orange-600/60 hover:bg-orange-100/90 dark:hover:bg-orange-900/45 text-slate-900 dark:text-orange-100 shadow-[0_2px_8px_rgba(249,115,22,0.05)] backdrop-blur-[12px]',
+    badgeStyle: 'border border-orange-300 bg-orange-50 text-orange-700 dark:bg-orange-950/50 dark:text-orange-300 dark:border-orange-600/40 font-black px-2 py-0.5 rounded-lg shadow-sm',
+    indicatorColor: 'bg-orange-400'
   }
 };
 
