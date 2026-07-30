@@ -1,7 +1,7 @@
-import { Guest, AppNote, Invoice, StaffReminder, HotelSettings, AppNotification, UserProfile, RoomStatusValue, FinanceTransaction, ServiceItem, ServiceFacilityUnit, ServiceOrder } from "./types";
+import { Guest, AppNote, Invoice, StaffReminder, HotelSettings, AppNotification, UserProfile, RoomStatusValue, FinanceTransaction, ServiceItem, ServiceFacilityUnit, ServiceOrder, RoomBooking } from "./types";
 
 const DB_NAME = "hotel_palms_local_db";
-const DB_VERSION = 4;
+const DB_VERSION = 5;
 
 export const getLocalStorageItem = (key: string): string | null => {
   if (typeof window === 'undefined') return null;
@@ -73,7 +73,8 @@ export const initIndexedDB = (): Promise<IDBDatabase> => {
         "service_facilities",
         "service_orders",
         "showers",
-        "shower_units"
+        "shower_units",
+        "bookings"
       ];
 
       stores.forEach(store => {
@@ -258,6 +259,7 @@ export interface CompleteDatabaseBackup {
   exportDate: string;
   guests: Guest[];
   notes: AppNote[];
+  bookings?: RoomBooking[];
   roomStatuses: Record<string, RoomStatusValue>;
   reminders: StaffReminder[];
   hotelSettings: HotelSettings | null;
@@ -299,6 +301,7 @@ export const generateDatabaseBackupPayload = async (invoicesList: Invoice[] = []
   // Retrieve everything securely using compliant wrappers
   const guests = safeParseJSON(getLocalStorageItem("hotel-palms-guests"), []);
   const notes = safeParseJSON(getLocalStorageItem("hotel-palms-notes"), []);
+  const bookings = safeParseJSON(getLocalStorageItem("hotel-palms-bookings"), []);
   const roomStatuses = safeParseJSON(getLocalStorageItem("hotel-palms-room-statuses"), {});
   const reminders = safeParseJSON(getLocalStorageItem("hotel-palms-staff-reminders"), []);
   const hotelSettings = safeParseJSON(getLocalStorageItem("hotel-palms-hotel-settings"), null);
@@ -325,6 +328,7 @@ export const generateDatabaseBackupPayload = async (invoicesList: Invoice[] = []
   // Double-check with IndexedDB
   const idxGuests = await loadFromIndexedDB<Guest[]>("guests", "all_records", []);
   const idxNotes = await loadFromIndexedDB<AppNote[]>("notes", "all_records", []);
+  const idxBookings = await loadFromIndexedDB<RoomBooking[]>("bookings", "all_records", []);
   const idxRoomStatuses = await loadFromIndexedDB<Record<string, RoomStatusValue>>("room_statuses", "all_records", {});
   const idxReminders = await loadFromIndexedDB<StaffReminder[]>("reminders", "all_records", []);
   const idxSettings = await loadFromIndexedDB<HotelSettings | null>("hotel_settings", "all_records", null);
@@ -340,6 +344,7 @@ export const generateDatabaseBackupPayload = async (invoicesList: Invoice[] = []
     exportDate: new Date().toISOString(),
     guests: guests.length > 0 ? guests : idxGuests,
     notes: notes.length > 0 ? notes : idxNotes,
+    bookings: bookings.length > 0 ? bookings : idxBookings,
     roomStatuses: Object.keys(roomStatuses).length > 0 ? roomStatuses : idxRoomStatuses,
     reminders: reminders.length > 0 ? reminders : idxReminders,
     hotelSettings: hotelSettings || idxSettings,

@@ -1,4 +1,4 @@
-import { Guest, AppNote, RoomStatusValue, StaffReminder, RentalPeriod, ServiceItem, ServiceFacilityUnit, ServiceOrder, ShowerUnit, ShowerStatusValue } from "./types";
+import { Guest, AppNote, RoomStatusValue, StaffReminder, RentalPeriod, ServiceItem, ServiceFacilityUnit, ServiceOrder, ShowerUnit, ShowerStatusValue, RoomBooking } from "./types";
 import { persistLocalDatabase, getLocalStorageItem } from "./localDb";
 
 export const generateId = () => {
@@ -28,6 +28,31 @@ export const loadGuests = (): Guest[] => {
     }
   }
   return defaultGuests;
+};
+
+export const saveBookings = (bookings: RoomBooking[]) => {
+  persistLocalDatabase("hotel-palms-bookings", "bookings", bookings);
+};
+
+const defaultBookings: RoomBooking[] = [];
+
+export const loadBookings = (): RoomBooking[] => {
+  const data = getLocalStorageItem("hotel-palms-bookings");
+  if (data) {
+    try {
+      const parsed = JSON.parse(data) as RoomBooking[];
+      const seen = new Set<string>();
+      return parsed.filter(b => {
+        const id = b.id || '';
+        if (!id || seen.has(id)) return false;
+        seen.add(id);
+        return true;
+      });
+    } catch (e) {
+      return defaultBookings;
+    }
+  }
+  return defaultBookings;
 };
 
 export const saveNotes = (notes: AppNote[]) => {
@@ -203,7 +228,7 @@ export const defaultHotelSettings: HotelSettings = {
     { floorId: '3', floorName: 'الطابق الثالث', roomsCount: 2, roomType: 'غرفة ممتازة', startRoomNumber: 301, roomTypes: [{ type: 'غرفة ممتازة', count: 2 }] }
   ],
   globalPricingMode: 'daily',
-  enabledPages: ['rooms', 'registry', 'form', 'notes', 'accounting', 'profiles', 'settings'],
+  enabledPages: ['rooms', 'registry', 'form', 'notes', 'accounting', 'profiles', 'settings', 'bookings'],
   hideCheckoutBtn: false,
   hideTransferBtn: false,
   hideEditGuestBtn: false,

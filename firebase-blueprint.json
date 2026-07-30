@@ -233,6 +233,71 @@
         "reportedAt"
       ]
     },
+    "RoomBooking": {
+      "title": "RoomBooking",
+      "description": "An instant room reservation submitted by a visitor through the public booking website",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier of the booking"
+        },
+        "roomNumber": {
+          "type": "string",
+          "description": "Room reserved by this booking"
+        },
+        "guestName": {
+          "type": "string",
+          "description": "Full name provided by the visitor"
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "Contact phone number provided by the visitor"
+        },
+        "numberOfGuests": {
+          "type": "number",
+          "description": "Number of people the booking is for"
+        },
+        "checkInDate": {
+          "type": "string",
+          "description": "Requested check-in date (YYYY-MM-DD)"
+        },
+        "checkOutDate": {
+          "type": "string",
+          "description": "Requested check-out date (YYYY-MM-DD)"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional note left by the visitor"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["confirmed", "cancelled", "checked_in"],
+          "description": "Lifecycle status of the online booking"
+        },
+        "createdAt": {
+          "type": "number",
+          "description": "Booking submission epoch timestamp"
+        },
+        "source": {
+          "type": "string",
+          "enum": ["public_website"],
+          "description": "Origin of the booking record"
+        }
+      },
+      "required": [
+        "id",
+        "roomNumber",
+        "guestName",
+        "phoneNumber",
+        "numberOfGuests",
+        "checkInDate",
+        "checkOutDate",
+        "status",
+        "createdAt",
+        "source"
+      ]
+    },
     "UserProfile": {
       "title": "UserProfile",
       "description": "Receptionist or staff member contact and profile details",
@@ -292,6 +357,10 @@
     "/profiles/{username}": {
       "schema": "UserProfile",
       "description": "Staff profile information for quick contacts"
+    },
+    "/bookings/{bookingId}": {
+      "schema": "RoomBooking",
+      "description": "Collection of instant room reservations submitted through the public booking website"
     }
   }
 }

@@ -757,6 +757,7 @@ interface GuestFormProps {
   onPrintGuest?: (guest: Guest) => void;
   pageConfigs?: any;
   hotelSettings?: any;
+  prefill?: Partial<Pick<Guest, 'firstNameAr' | 'phoneNumber' | 'checkInDate' | 'checkOutDate' | 'notes'>> | null;
   onRegisterHeaderActions?: (actions: {
     onSave: () => void;
     onSaveAndPrint: () => void;
@@ -878,7 +879,8 @@ export default function GuestForm({
   onPrintGuest,
   pageConfigs,
   hotelSettings: hotelSettingsProp,
-  onRegisterHeaderActions
+  onRegisterHeaderActions,
+  prefill
 }: GuestFormProps) {
   const hotelSettings = hotelSettingsProp || loadHotelSettings();
   
@@ -895,7 +897,7 @@ export default function GuestForm({
     roomNumber: selectedRoomGlobal || '1',
     idType: configIdType,
     idNumber: '',
-    firstNameAr: '',
+    firstNameAr: (!initialData && prefill?.firstNameAr) || '',
     lastNameAr: '',
     firstNameEn: '',
     lastNameEn: '',
@@ -903,13 +905,13 @@ export default function GuestForm({
     pob: '',
     fatherName: '',
     motherFullName: '',
-    checkInDate: getLocalDateString(),
-    checkOutDate: '',
-    notes: hotelSettings?.defaultPoliceNotesAr || '',
+    checkInDate: (!initialData && prefill?.checkInDate) || getLocalDateString(),
+    checkOutDate: (!initialData && prefill?.checkOutDate) || '',
+    notes: (!initialData && prefill?.notes) || hotelSettings?.defaultPoliceNotesAr || '',
     nationality: configNationality,
     roomClassification: configClassification,
     checkoutConfirmed: false,
-    phoneNumber: ''
+    phoneNumber: (!initialData && prefill?.phoneNumber) || ''
   });
 
   const [savedSuccess, setSavedSuccess] = useState(false);
@@ -1321,7 +1323,7 @@ export default function GuestForm({
         roomNumber: prev.roomNumber || '1',
         idType: configIdType,
         idNumber: '',
-        firstNameAr: '',
+        firstNameAr: prefill?.firstNameAr || '',
         lastNameAr: '',
         firstNameEn: '',
         lastNameEn: '',
@@ -1329,14 +1331,14 @@ export default function GuestForm({
         pob: '',
         fatherName: '',
         motherFullName: '',
-        checkInDate: getLocalDateString(),
-        checkOutDate: '',
-        notes: hotelSettings?.defaultPoliceNotesAr || '',
+        checkInDate: prefill?.checkInDate || getLocalDateString(),
+        checkOutDate: prefill?.checkOutDate || '',
+        notes: prefill?.notes || hotelSettings?.defaultPoliceNotesAr || '',
         nationality: configNationality,
         roomClassification: 'النزيل الأول',
         checkoutConfirmed: false,
         isLateCheckout: false,
-        phoneNumber: ''
+        phoneNumber: prefill?.phoneNumber || ''
       }));
       const d = new Date();
       const h = String(d.getHours()).padStart(2, '0');
