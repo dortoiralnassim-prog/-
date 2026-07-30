@@ -847,7 +847,7 @@ export default function SettingsScreen({
   };
 
   const handleTogglePageVisibility = (pageId: string) => {
-    const currentEnabled = hotelSettings.enabledPages || ['rooms', 'registry', 'form', 'accounting', 'settings'];
+    const currentEnabled = hotelSettings.enabledPages || ['rooms', 'registry', 'form', 'accounting', 'settings', 'bookings'];
     let nextEnabled: string[];
     
     if (currentEnabled.includes(pageId)) {

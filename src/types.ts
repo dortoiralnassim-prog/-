@@ -6,6 +6,22 @@ export interface RoomStatus {
   lastUpdated: number;
 }
 
+export type RoomBookingStatus = 'confirmed' | 'cancelled' | 'checked_in';
+
+export interface RoomBooking {
+  id: string;
+  roomNumber: string;
+  guestName: string;
+  phoneNumber: string;
+  numberOfGuests: number;
+  checkInDate: string; // YYYY-MM-DD
+  checkOutDate: string; // YYYY-MM-DD
+  notes?: string;
+  status: RoomBookingStatus;
+  createdAt: number;
+  source: 'public_website';
+}
+
 export interface RentalPeriod {
   id: string;
   name: string;

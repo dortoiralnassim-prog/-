@@ -1,18 +1,19 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { motion, AnimatePresence, useDragControls } from 'motion/react';
-import { Guest, UserRole, AppNote, NotePriority, RoomStatusValue, RoomStatus, StaffReminder, HotelSettings, AppNotification, NotificationType, UserProfile, ServiceItem, ServiceFacilityUnit, ServiceOrder, FinanceTransaction, ShowerUnit } from './types';
-import { loadGuests, saveGuests, loadNotes, saveNotes, generateId, loadRoomStatuses, saveRoomStatuses, loadStaffReminders, saveStaffReminders, loadHotelSettings, saveHotelSettings, addDaysToDateString, calculateNights, getRequiredPaidNights, calculatePeriodCheckout, calculateGuestTotalCost, getFilledPeriods, getGuestActivePeriods, getAdjustedCheckInDate, getLocalDateString, loadServiceItems, saveServiceItems, loadServiceFacilities, saveServiceFacilities, loadServiceOrders, saveServiceOrders, loadShowerUnits, saveShowerUnits } from './utils';
+import { Guest, UserRole, AppNote, NotePriority, RoomStatusValue, RoomStatus, StaffReminder, HotelSettings, AppNotification, NotificationType, UserProfile, ServiceItem, ServiceFacilityUnit, ServiceOrder, FinanceTransaction, ShowerUnit, RoomBooking } from './types';
+import { loadGuests, saveGuests, loadNotes, saveNotes, generateId, loadRoomStatuses, saveRoomStatuses, loadStaffReminders, saveStaffReminders, loadHotelSettings, saveHotelSettings, addDaysToDateString, calculateNights, getRequiredPaidNights, calculatePeriodCheckout, calculateGuestTotalCost, getFilledPeriods, getGuestActivePeriods, getAdjustedCheckInDate, getLocalDateString, loadServiceItems, saveServiceItems, loadServiceFacilities, saveServiceFacilities, loadServiceOrders, saveServiceOrders, loadShowerUnits, saveShowerUnits, loadBookings, saveBookings } from './utils';
 import { requestPersistentStorage, getOrRestoreCollection, persistLocalDatabase, getLocalStorageItem } from './localDb';
 import GuestForm from './components/GuestForm';
 import GuestRegistry from './components/GuestRegistry';
 import PrintableForm from './components/PrintableForm';
 import SettingsScreen from './components/SettingsScreen';
 import EconomicServicesView from './components/EconomicServicesView';
+import OnlineBookingsView from './components/OnlineBookingsView';
 import { BrandLogo } from './components/BrandLogo';
 import RoomMapView from './components/RoomMapView';
 import ParliamentRoomsView from './components/ParliamentRoomsView';
 import StaffRemindersModal from './components/StaffRemindersModal';
-import { LogOut, Lock, MessageSquareText, Shield, BookOpen, Key, Eye, EyeOff, Sun, Moon, UserPlus, Edit3, Palette, Sparkles, LayoutTemplate, Sliders, Menu, MoreHorizontal, Bell, Receipt, ChevronDown, ChevronUp, Check, Minimize2, Maximize2, Users, Award, Database, Keyboard, Printer, ChevronRight, ChevronLeft, Wrench, UserCheck, Settings, Clock, Phone, AlertTriangle, Calendar, DollarSign, Info, Save, ShoppingBag } from 'lucide-react';
+import { LogOut, Lock, MessageSquareText, Shield, BookOpen, Key, Eye, EyeOff, Sun, Moon, UserPlus, Edit3, Palette, Sparkles, LayoutTemplate, Sliders, Menu, MoreHorizontal, Bell, Receipt, ChevronDown, ChevronUp, Check, Minimize2, Maximize2, Users, Award, Database, Keyboard, Printer, ChevronRight, ChevronLeft, Wrench, UserCheck, Settings, Clock, Phone, AlertTriangle, Calendar, DollarSign, Info, Save, ShoppingBag, Globe } from 'lucide-react';
 
 
 // Firebase imports
@@ -104,7 +105,7 @@ export default function App() {
       window.alert = originalAlert;
     };
   }, []);
-  const [activeTab, setActiveTab] = useState<'form' | 'registry' | 'notes' | 'settings' | 'rooms' | 'accounting' | 'profiles' | 'services'>('rooms'); // Default to rooms (Room Map)
+  const [activeTab, setActiveTab] = useState<'form' | 'registry' | 'notes' | 'settings' | 'rooms' | 'accounting' | 'profiles' | 'services' | 'bookings'>('rooms'); // Default to rooms (Room Map)
   const [receptionistPin, setReceptionistPin] = useState<string>(() => {
     if (typeof window !== 'undefined') {
       return localStorage.getItem('receptionistPin') || '1111';
@@ -120,6 +121,16 @@ export default function App() {
   
   // Real-time synced memory arrays (bootstrapped with local backup cache first)
   const [guests, setGuests] = useState<Guest[]>(() => loadGuests());
+  const [bookings, setBookings] = useState<RoomBooking[]>(() => loadBookings());
+  const [guestPrefillData, setGuestPrefillData] = useState<{ firstNameAr?: string; phoneNumber?: string; checkInDate?: string; checkOutDate?: string; notes?: string } | null>(null);
+
+  // Clear any online-booking prefill once the user navigates away from the registration form,
+  // so a subsequent blank "new guest" registration doesn't reuse stale booking data.
+  useEffect(() => {
+    if (activeTab !== 'form') {
+      setGuestPrefillData(null);
+    }
+  }, [activeTab]);
   const [serviceItems, setServiceItems] = useState<ServiceItem[]>(() => loadServiceItems());
   const [serviceFacilities, setServiceFacilities] = useState<ServiceFacilityUnit[]>(() => loadServiceFacilities());
   const [serviceOrders, setServiceOrders] = useState<ServiceOrder[]>(() => loadServiceOrders());
@@ -680,7 +691,7 @@ export default function App() {
   const isPageEnabled = (pageId: string): boolean => {
     const alwaysEnabled = ['notes', 'profiles', 'services'];
     if (alwaysEnabled.includes(pageId)) return true;
-    const enabled = hotelSettings?.enabledPages || ['rooms', 'registry', 'form', 'accounting', 'settings', 'notes', 'profiles', 'services'];
+    const enabled = hotelSettings?.enabledPages || ['rooms', 'registry', 'form', 'accounting', 'settings', 'notes', 'profiles', 'services', 'bookings'];
     return enabled.includes(pageId);
   };
 
@@ -705,7 +716,7 @@ export default function App() {
   };
 
   useEffect(() => {
-    const enabled = hotelSettings?.enabledPages || ['rooms', 'registry', 'form', 'accounting', 'settings', 'notes', 'profiles', 'services'];
+    const enabled = hotelSettings?.enabledPages || ['rooms', 'registry', 'form', 'accounting', 'settings', 'notes', 'profiles', 'services', 'bookings'];
     const alwaysEnabled = ['notes', 'profiles', 'services'];
     if (!enabled.includes(activeTab) && !alwaysEnabled.includes(activeTab)) {
       const priority = ['rooms', 'registry', 'form', 'accounting', 'settings', 'services'];
@@ -784,6 +795,7 @@ export default function App() {
       try {
         await requestPersistentStorage();
         await getOrRestoreCollection('hotel-palms-guests', 'guests', guests, setGuests);
+        await getOrRestoreCollection('hotel-palms-bookings', 'bookings', bookings, setBookings);
         await getOrRestoreCollection('hotel-palms-notes', 'notes', notes, setNotes);
         await getOrRestoreCollection('hotel-palms-room-statuses', 'room_statuses', roomStatuses, setRoomStatuses);
         await getOrRestoreCollection('hotel-palms-staff-reminders', 'reminders', reminders, setReminders);
@@ -805,6 +817,12 @@ export default function App() {
       persistLocalDatabase('hotel-palms-guests', 'guests', guests).catch(() => {});
     }
   }, [guests, isDbRestored]);
+
+  useEffect(() => {
+    if (isDbRestored) {
+      persistLocalDatabase('hotel-palms-bookings', 'bookings', bookings).catch(() => {});
+    }
+  }, [bookings, isDbRestored]);
 
   useEffect(() => {
     if (isDbRestored) {
@@ -938,6 +956,34 @@ export default function App() {
       }
     );
 
+    // A.5 Online bookings collection listener
+    const unsubscribeBookings = onSnapshot(
+      collection(db, 'bookings'),
+      (snapshot) => {
+        const loaded: RoomBooking[] = [];
+        snapshot.forEach((docSnap) => {
+          loaded.push({ ...(docSnap.data() as RoomBooking), id: docSnap.id });
+        });
+        loaded.sort((a, b) => b.createdAt - a.createdAt);
+        const seen = new Set<string>();
+        const uniqueLoaded = loaded.filter(b => {
+          const identifier = b.id || '';
+          if (!identifier || seen.has(identifier)) return false;
+          seen.add(identifier);
+          return true;
+        });
+        setBookings(uniqueLoaded);
+        saveBookings(uniqueLoaded); // sync backup
+      },
+      (error) => {
+        if (auth.currentUser) {
+          handleFirestoreError(error, OperationType.GET, 'bookings');
+        } else {
+          console.warn("Bookings snapshot error suppressed due to sign-out or mock session:", error);
+        }
+      }
+    );
+
     // B. Notes collection listener
     const unsubscribeNotes = onSnapshot(
       collection(db, 'notes'),
@@ -1049,6 +1095,7 @@ export default function App() {
 
     return () => {
       unsubscribeGuests();
+      unsubscribeBookings();
       unsubscribeNotes();
       unsubscribeRooms();
       unsubscribeHotel();
@@ -1420,6 +1467,7 @@ export default function App() {
       case 'notes': return 'المحادثات والتوصيات';
       case 'accounting': return 'الحسابات والمالية';
       case 'profiles': return 'ملفات المستخدمين';
+      case 'bookings': return 'الحجوزات الإلكترونية';
       default: return 'لوحة التحكم';
     }
   }, [activeTab]);
@@ -2269,6 +2317,45 @@ export default function App() {
     }
   };
 
+  const handleCancelBooking = async (bookingId: string, roomNumber: string) => {
+    setBookings(prev => {
+      const updated = prev.map(b => b.id === bookingId ? { ...b, status: 'cancelled' as const } : b);
+      saveBookings(updated);
+      return updated;
+    });
+    await handleUpdateRoomStatus(roomNumber, 'available');
+    if (isRealUser) {
+      try {
+        await updateDoc(doc(db, 'bookings', bookingId), { status: 'cancelled' });
+      } catch (error) {
+        handleFirestoreError(error, OperationType.WRITE, `bookings/${bookingId}`);
+      }
+    }
+  };
+
+  const handleConvertBookingToGuest = (booking: RoomBooking) => {
+    setBookings(prev => {
+      const updated = prev.map(b => b.id === booking.id ? { ...b, status: 'checked_in' as const } : b);
+      saveBookings(updated);
+      return updated;
+    });
+    if (isRealUser) {
+      updateDoc(doc(db, 'bookings', booking.id), { status: 'checked_in' }).catch((error) => {
+        handleFirestoreError(error, OperationType.WRITE, `bookings/${booking.id}`);
+      });
+    }
+    setSelectedRoomGlobal(booking.roomNumber);
+    setGuestPrefillData({
+      firstNameAr: booking.guestName,
+      phoneNumber: booking.phoneNumber,
+      checkInDate: booking.checkInDate,
+      checkOutDate: booking.checkOutDate,
+      notes: booking.notes || ''
+    });
+    setEditingGuest(null);
+    setActiveTab('form');
+  };
+
   const handleLogout = () => {
     setRole(null);
     setPrintingGuest(null);
@@ -2894,6 +2981,27 @@ export default function App() {
                           </button>
                         )}
 
+                        {/* 2.4 Online Bookings */}
+                        {role === 'receptionist' && isPageEnabled('bookings') && (
+                          <button
+                            type="button"
+                            onClick={() => { setEditingGuest(null); setActiveTab('bookings'); setIsSidebarOpen(false); }}
+                            className={`w-full h-11 px-4 rounded-xl flex items-center gap-3 transition-all cursor-pointer ${
+                              activeTab === 'bookings'
+                                ? 'text-white bg-sky-500/10 border border-sky-500/30 font-black shadow-inner shadow-sky-500/5'
+                                : 'text-slate-400 hover:text-white hover:bg-white/5 border border-transparent'
+                            }`}
+                          >
+                            <Globe className="w-4.5 h-4.5 text-sky-400" />
+                            <span className="text-[11px] font-black">الحجوزات الإلكترونية</span>
+                            {bookings.filter(b => b.status === 'confirmed').length > 0 && (
+                              <span className="mr-auto bg-sky-500 text-white text-[9px] font-black px-1.5 py-0.5 rounded-full">
+                                {bookings.filter(b => b.status === 'confirmed').length}
+                              </span>
+                            )}
+                          </button>
+                        )}
+
                         {/* 2.5 Economic Services */}
                         {role === 'receptionist' && (
                           <button
@@ -3188,6 +3296,13 @@ export default function App() {
             pageConfigs={pageConfigs}
             hotelSettings={hotelSettings}
             onRegisterHeaderActions={setFormHeaderActions}
+            prefill={guestPrefillData}
+          />
+        ) : activeTab === 'bookings' && role === 'receptionist' ? (
+          <OnlineBookingsView
+            bookings={bookings}
+            onConvert={handleConvertBookingToGuest}
+            onCancel={handleCancelBooking}
           />
         ) : activeTab === 'services' && role === 'receptionist' ? (
           <EconomicServicesView 
